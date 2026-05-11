@@ -25,11 +25,14 @@ app = FastAPI()
 # LOAD MODEL + SCALER
 # =========================
 
+model = None
+scaler = None
+
 try:
 
     print("Loading model...")
 
-    model = load_model("aqi_lstm_model.h5")
+    model = load_model("aqi_lstm_model.keras")
 
     print("Model loaded successfully")
 
@@ -106,6 +109,19 @@ def predict(data: SensorData):
     global latest_data
 
     try:
+
+        # =========================
+        # MODEL CHECK
+        # =========================
+
+        if model is None or scaler is None:
+
+            return {
+
+                "status": "error",
+
+                "message": "Model or scaler failed to load"
+            }
 
         # =========================
         # CREATE FEATURE DATAFRAME

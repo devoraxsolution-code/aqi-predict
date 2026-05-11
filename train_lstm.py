@@ -139,7 +139,7 @@ model.compile(
 history = model.fit(
     X_train,
     y_train,
-    epochs=50,
+    epochs=15,
     batch_size=32,
     validation_data=(X_test, y_test)
 )
@@ -147,7 +147,5 @@ history = model.fit(
 # =========================
 # SAVE MODEL
 # =========================
-
-model.save("aqi_lstm_model.h5")
-
+model.export("aqi_model")
 print("Model Saved")
